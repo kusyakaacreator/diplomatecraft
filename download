@@ -4,8 +4,6 @@ run/
 out/
 .idea/
 *.iml
-*.ipr
-*.iws
 .classpath
 .project
 .settings/

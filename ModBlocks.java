@@ -1,7 +1,8 @@
 package com.diplomatecraft.registry;
 
 import com.diplomatecraft.DiplomateCraft;
-import net.minecraft.world.item.BlockItem;
+import com.diplomatecraft.block.PoliticalRegistryBlock;
+import com.diplomatecraft.item.DescribedBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -18,17 +19,17 @@ public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, DiplomateCraft.MOD_ID);
 
-    // Блок-заглушка: логика открытия GUI будет добавлена на этапе 3
     public static final RegistryObject<Block> POLITICAL_REGISTRY = registerBlock("political_registry",
-            () -> new Block(BlockBehaviour.Properties.of()
+            () -> new PoliticalRegistryBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
                     .sound(SoundType.WOOD)
-                    .noOcclusion()));
+                    .noOcclusion()),
+            "block." + DiplomateCraft.MOD_ID + ".political_registry.desc");
 
-    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
+    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block, String descriptionKey) {
         RegistryObject<T> registered = BLOCKS.register(name, block);
-        ModItems.ITEMS.register(name, () -> new BlockItem(registered.get(), new Item.Properties()));
+        ModItems.ITEMS.register(name, () -> new DescribedBlockItem(registered.get(), new Item.Properties(), descriptionKey));
         return registered;
     }
 

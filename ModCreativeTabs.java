@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.POLITICAL_REGISTRY.get());
                         output.accept(ModItems.POLITICAL_DOCUMENT.get());
                         output.accept(ModItems.PARTY_REGISTRATION_FORM.get());
+                        output.accept(ModItems.GOVERNMENT_DOCUMENT.get());
                     })
                     .build());
 
