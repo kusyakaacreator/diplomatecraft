@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "diplomatecraft:block/political_registry"
+    },
+    "facing=east": {
+      "model": "diplomatecraft:block/political_registry",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "diplomatecraft:block/political_registry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "diplomatecraft:block/political_registry",
+      "y": 270
+    }
+  }
+}
