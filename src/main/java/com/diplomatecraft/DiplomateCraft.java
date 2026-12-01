@@ -1,6 +1,7 @@
 package com.diplomatecraft;
 
 import com.diplomatecraft.flag.FlagManager;
+import com.diplomatecraft.flag.ModFlagRegistry;
 import com.diplomatecraft.network.ModNetwork;
 import com.diplomatecraft.network.ModNetworkV11;
 import com.diplomatecraft.registry.*;
@@ -27,6 +28,7 @@ public class DiplomateCraft {
         ModItems.register(modBus);
         ModMenus.register(modBus);
         ModEntities.register(modBus);
+        ModFlagRegistry.register(modBus);
         ModCreativeTabs.register(modBus);
 
         modBus.addListener(this::commonSetup);

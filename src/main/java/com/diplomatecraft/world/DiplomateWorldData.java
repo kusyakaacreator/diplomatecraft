@@ -83,6 +83,10 @@ public class DiplomateWorldData extends SavedData {
         return new CoupOutcome(true, succeeded, politics.getPublicUnrest());
     }
 
+    public CompoundTag save() {
+        return save(new CompoundTag());
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag) {
         tag.put("Elections", elections.save());

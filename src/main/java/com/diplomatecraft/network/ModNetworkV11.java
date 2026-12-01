@@ -1,5 +1,6 @@
 package com.diplomatecraft.network;
 
+import com.diplomatecraft.client.ClientWorldV11Cache;
 import com.diplomatecraft.election.ElectionSystem;
 import com.diplomatecraft.election.ElectionType;
 import com.diplomatecraft.flag.FlagManager;
