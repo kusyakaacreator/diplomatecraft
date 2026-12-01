@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "item": "diplomatecraft:government_document"
+    },
+    "title": {
+      "translate": "advancement.diplomatecraft.hero_of_the_country.title"
+    },
+    "description": {
+      "translate": "advancement.diplomatecraft.hero_of_the_country.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "won_civil_war": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

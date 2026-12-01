@@ -1,11 +1,14 @@
 package com.diplomatecraft;
 
+import com.diplomatecraft.flag.FlagManager;
 import com.diplomatecraft.network.ModNetwork;
-import com.diplomatecraft.registry.ModBlocks;
-import com.diplomatecraft.registry.ModCreativeTabs;
-import com.diplomatecraft.registry.ModItems;
-import com.diplomatecraft.registry.ModMenus;
+import com.diplomatecraft.network.ModNetworkV11;
+import com.diplomatecraft.registry.*;
+import com.diplomatecraft.world.DiplomateWorldData;
 import com.mojang.logging.LogUtils;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -23,13 +26,34 @@ public class DiplomateCraft {
         ModBlocks.register(modBus);
         ModItems.register(modBus);
         ModMenus.register(modBus);
+        ModEntities.register(modBus);
         ModCreativeTabs.register(modBus);
 
         modBus.addListener(this::commonSetup);
+
+        MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerJoin);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(ModNetwork::register);
-        LOGGER.info("DiplomateCraft initialized");
+        event.enqueueWork(() -> {
+            ModNetwork.register();
+            ModNetworkV11.register();
+            FlagManager.reloadCustomFlags();
+        });
+        LOGGER.info("DiplomateCraft 1.1.0 initialized");
+    }
+
+    private void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.getServer() == null) return;
+        DiplomateWorldData data = DiplomateWorldData.get(event.getServer());
+        data.getSettlementsAndEconomy().tickNews(event.getServer(), data.getPolitics().getPublicUnrest());
+        data.getWarAndRegime().decrementDictatorshipTicks(1);
+    }
+
+    private void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) {
+            ModNetworkV11.syncToPlayer(sp, DiplomateWorldData.get(sp.server));
+        }
     }
 }

@@ -1,0 +1,92 @@
+package com.diplomatecraft.world;
+
+import com.diplomatecraft.election.ElectionSystem;
+import com.diplomatecraft.games.PoliticalGamesSystem;
+import com.diplomatecraft.legislation.LegislationSystem;
+import com.diplomatecraft.politics.PoliticsSystem;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.saveddata.SavedData;
+
+import java.util.Random;
+
+public class DiplomateWorldData extends SavedData {
+
+    public static final String DATA_NAME = "diplomatecraft_1_1_0_data";
+
+    private final ElectionSystem elections = new ElectionSystem();
+    private final LegislationSystem legislation = new LegislationSystem();
+    private final PoliticsSystem politics = new PoliticsSystem();
+    private final PoliticalGamesSystem politicalGames = new PoliticalGamesSystem();
+    private final Random random = new Random();
+
+    public static DiplomateWorldData get(MinecraftServer server) {
+        ServerLevel overworld = server.overworld();
+        return overworld.getDataStorage().computeIfAbsent(
+                DiplomateWorldData::load,
+                DiplomateWorldData::new,
+                DATA_NAME
+        );
+    }
+
+    public ElectionSystem getElections() {
+        return elections;
+    }
+
+    public LegislationSystem getLegislation() {
+        return legislation;
+    }
+
+    public PoliticsSystem getPolitics() {
+        return politics;
+    }
+
+    public PoliticalGamesSystem getPoliticalGames() {
+        return politicalGames;
+    }
+
+    public record CoupOutcome(boolean allowed, boolean succeeded, int newUnrest) {}
+
+    public CoupOutcome attemptCoup(String challengerParty) {
+        int unrest = politics.getPublicUnrest();
+        if (unrest <= 70) {
+            return new CoupOutcome(false, false, unrest);
+        }
+
+        // Базовый шанс + бонус от недовольства выше 70%
+        int successChance = Math.min(85, 35 + (unrest - 70));
+        boolean succeeded = random.nextInt(100) < successChance;
+
+        if (succeeded) {
+            if (challengerParty != null && !challengerParty.isBlank()) {
+                politics.setRulingPartyName(challengerParty);
+                politics.adjustPartyRating(challengerParty, 10);
+            }
+            politics.adjustPublicUnrest(-35);
+        } else {
+            politics.adjustPublicUnrest(10);
+        }
+
+        setDirty();
+        return new CoupOutcome(true, succeeded, politics.getPublicUnrest());
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag) {
+        tag.put("Elections", elections.save());
+        tag.put("Legislation", legislation.save());
+        tag.put("Politics", politics.save());
+        tag.put("PoliticalGames", politicalGames.save());
+        return tag;
+    }
+
+    public static DiplomateWorldData load(CompoundTag tag) {
+        DiplomateWorldData data = new DiplomateWorldData();
+        if (tag.contains("Elections")) data.elections.load(tag.getCompound("Elections"));
+        if (tag.contains("Legislation")) data.legislation.load(tag.getCompound("Legislation"));
+        if (tag.contains("Politics")) data.politics.load(tag.getCompound("Politics"));
+        if (tag.contains("PoliticalGames")) data.politicalGames.load(tag.getCompound("PoliticalGames"));
+        return data;
+    }
+}
