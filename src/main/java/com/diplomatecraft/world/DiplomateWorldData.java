@@ -4,6 +4,7 @@ import com.diplomatecraft.election.ElectionSystem;
 import com.diplomatecraft.games.PoliticalGamesSystem;
 import com.diplomatecraft.legislation.LegislationSystem;
 import com.diplomatecraft.politics.PoliticsSystem;
+import com.diplomatecraft.war.CivilWarAndRegimeSystem;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +20,8 @@ public class DiplomateWorldData extends SavedData {
     private final LegislationSystem legislation = new LegislationSystem();
     private final PoliticsSystem politics = new PoliticsSystem();
     private final PoliticalGamesSystem politicalGames = new PoliticalGamesSystem();
+    private final SettlementAndEconomySystem settlementsAndEconomy = new SettlementAndEconomySystem();
+    private final CivilWarAndRegimeSystem warAndRegime = new CivilWarAndRegimeSystem();
     private final Random random = new Random();
 
     public static DiplomateWorldData get(MinecraftServer server) {
@@ -44,6 +47,14 @@ public class DiplomateWorldData extends SavedData {
 
     public PoliticalGamesSystem getPoliticalGames() {
         return politicalGames;
+    }
+
+    public SettlementAndEconomySystem getSettlementsAndEconomy() {
+        return settlementsAndEconomy;
+    }
+
+    public CivilWarAndRegimeSystem getWarAndRegime() {
+        return warAndRegime;
     }
 
     public record CoupOutcome(boolean allowed, boolean succeeded, int newUnrest) {}
@@ -78,6 +89,8 @@ public class DiplomateWorldData extends SavedData {
         tag.put("Legislation", legislation.save());
         tag.put("Politics", politics.save());
         tag.put("PoliticalGames", politicalGames.save());
+        tag.put("SettlementsAndEconomy", settlementsAndEconomy.save());
+        tag.put("WarAndRegime", warAndRegime.save());
         return tag;
     }
 
@@ -87,6 +100,8 @@ public class DiplomateWorldData extends SavedData {
         if (tag.contains("Legislation")) data.legislation.load(tag.getCompound("Legislation"));
         if (tag.contains("Politics")) data.politics.load(tag.getCompound("Politics"));
         if (tag.contains("PoliticalGames")) data.politicalGames.load(tag.getCompound("PoliticalGames"));
+        if (tag.contains("SettlementsAndEconomy")) data.settlementsAndEconomy.load(tag.getCompound("SettlementsAndEconomy"));
+        if (tag.contains("WarAndRegime")) data.warAndRegime.load(tag.getCompound("WarAndRegime"));
         return data;
     }
 }

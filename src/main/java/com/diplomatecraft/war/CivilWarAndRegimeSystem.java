@@ -53,6 +53,9 @@ public class CivilWarAndRegimeSystem {
     private UUID coupLeaderId = null;
     private final Map<UUID, WarSide> playerSides = new HashMap<>();
 
+    // Принудительные скины режима / сторон конфликта
+    private final Map<UUID, String> forcedSkins = new HashMap<>();
+
     // Предвыборные обещания
     private final List<CampaignPromise> currentCampaignOffers = new ArrayList<>();
     private final Random random = new Random();
@@ -89,6 +92,18 @@ public class CivilWarAndRegimeSystem {
 
     public void suppressOpposition() {
         this.freeSpeech = Math.max(0, this.freeSpeech - 12);
+    }
+
+    public void setPlayerForcedSkin(UUID playerId, String skinId) {
+        forcedSkins.put(playerId, skinId);
+    }
+
+    public String getPlayerForcedSkin(UUID playerId) {
+        return forcedSkins.get(playerId);
+    }
+
+    public boolean removePlayerForcedSkin(UUID playerId) {
+        return forcedSkins.remove(playerId) != null;
     }
 
     public List<CampaignPromise> generateRandomCampaignOffers() {
