@@ -65,6 +65,12 @@ public class CoupItem extends Item {
                     Component.translatable("message.diplomatecraft.coup.failed_civil_war"),
                     false
             );
+            for (var point : data.getWarAndRegime().getCapturePoints().entrySet()) {
+                serverLevel.getServer().getPlayerList().broadcastSystemMessage(
+                        Component.translatable("message.diplomatecraft.civil_war.point_location",
+                                Component.translatable("civil_war.point.diplomatecraft." + point.getKey()),
+                                point.getValue().getX(), point.getValue().getY(), point.getValue().getZ()), false);
+            }
         }
 
         return InteractionResultHolder.consume(stack);

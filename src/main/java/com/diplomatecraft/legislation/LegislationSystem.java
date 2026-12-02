@@ -6,6 +6,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -111,7 +112,7 @@ public class LegislationSystem {
     }
 
     /** Start parliamentary review. Attendance and AI votes are randomized but then persisted. */
-    public boolean submitToVote(UUID billId) { return submitToVote(billId, DEFAULT_PARTIES, Map.of(), false); }
+    public boolean submitToVote(UUID billId) { return submitToVote(billId, Arrays.asList(DEFAULT_PARTIES), Map.of(), false); }
 
     public boolean submitToVote(UUID billId, List<String> parties, Map<String, Ideology> ideologies, boolean tyranny) {
         Optional<Bill> found = findBill(billId);

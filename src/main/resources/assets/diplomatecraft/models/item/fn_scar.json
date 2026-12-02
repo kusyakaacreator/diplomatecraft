@@ -1,0 +1,7 @@
+{
+  "parent": "diplomatecraft:item/assault_rifle",
+  "textures": {
+    "layer0": "diplomatecraft:item/fn_scar",
+    "particle": "diplomatecraft:item/fn_scar"
+  }
+}

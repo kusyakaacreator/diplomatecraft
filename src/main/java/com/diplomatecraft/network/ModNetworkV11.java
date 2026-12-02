@@ -7,6 +7,7 @@ import com.diplomatecraft.flag.FlagManager;
 import com.diplomatecraft.government.CabinetSystem;
 import com.diplomatecraft.legislation.LegislationSystem;
 import com.diplomatecraft.legislation.VoteChoice;
+import com.diplomatecraft.politics.AlliancePathSystem;
 import com.diplomatecraft.politics.Ideology;
 import com.diplomatecraft.politics.PoliticsSystem;
 import com.diplomatecraft.world.DiplomateWorldData;
@@ -67,6 +68,10 @@ public class ModNetworkV11 {
                 ServerPlayer sender = ctx.getSender();
                 if (sender == null || sender.server == null) return;
                 DiplomateWorldData data = DiplomateWorldData.get(sender.server);
+                if (pkt.action.equals("SYNC_WORLD")) {
+                    syncToPlayer(sender, data);
+                    return;
+                }
                 ElectionSystem elections = data.getElections();
                 LegislationSystem legislation = data.getLegislation();
                 PoliticsSystem politics = data.getPolitics();
@@ -91,6 +96,17 @@ public class ModNetworkV11 {
                         case "VETO_BILL" -> legislation.vetoByPresident(UUID.fromString(pkt.arg1));
                         case "RECONSIDER_BILL" -> legislation.sendToReconsideration(UUID.fromString(pkt.arg1));
                         case "SET_IDEOLOGY" -> politics.setPartyIdeology(pkt.arg1, Ideology.fromId(pkt.arg2));
+                        case "SET_COUNTRY_PATH" -> AlliancePathSystem.Path.fromId(pkt.arg1)
+                                .ifPresent(data.getAlliancePaths()::selectCourse);
+                        case "TAKE_INTEGRATION_DECISION" -> AlliancePathSystem.Decision.fromId(pkt.arg1)
+                                .ifPresent(data.getAlliancePaths()::takeDecision);
+                        case "SET_PARTY_PATH" -> {
+                            if (politics.getPartyIdeologies().containsKey(pkt.arg1)
+                                    || pkt.arg1.equals(politics.getRulingPartyName())) {
+                                AlliancePathSystem.Path.fromId(pkt.arg2).ifPresent(path ->
+                                        data.getAlliancePaths().setPartyCourse(pkt.arg1, path));
+                            }
+                        }
                         case "CREATE_COALITION" -> politics.createCoalition(pkt.arg1, pkt.arg2);
                         case "INVITE_COALITION" -> politics.inviteToCoalition(UUID.fromString(pkt.arg1), pkt.arg2);
                         case "RESPOND_COALITION" -> politics.respondToInvite(UUID.fromString(pkt.arg1), pkt.arg2, pkt.intArg == 1);

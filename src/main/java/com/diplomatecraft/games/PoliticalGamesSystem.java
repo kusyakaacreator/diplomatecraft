@@ -1,5 +1,6 @@
 package com.diplomatecraft.games;
 
+import com.diplomatecraft.politics.Portraits;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -29,25 +30,30 @@ public class PoliticalGamesSystem {
 
     public static class PoliticalCharacter {
         public final UUID id;
-        public final String firstName, lastName, partyName;
+        public final String firstName, lastName, partyName, portrait;
         public final Gender gender;
         public final Nationality nationality;
         public final com.diplomatecraft.politics.Ideology ideology;
         public PoliticalCharacter(UUID id, String firstName, String lastName, Gender gender, Nationality nationality,
                                   String partyName, com.diplomatecraft.politics.Ideology ideology) {
+            this(id, firstName, lastName, gender, nationality, partyName, ideology, "");
+        }
+        private PoliticalCharacter(UUID id, String firstName, String lastName, Gender gender, Nationality nationality,
+                                   String partyName, com.diplomatecraft.politics.Ideology ideology, String portrait) {
             this.id=id; this.firstName=firstName; this.lastName=lastName; this.gender=gender;
             this.nationality=nationality; this.partyName=partyName; this.ideology=ideology;
+            this.portrait=Portraits.restore(portrait,id,gender==Gender.FEMALE);
         }
         public String getFullName() { return firstName + " " + lastName; }
         public CompoundTag save() {
             CompoundTag tag=new CompoundTag(); tag.putUUID("Id",id); tag.putString("FirstName",firstName); tag.putString("LastName",lastName);
-            tag.putString("Gender",gender.name()); tag.putString("Nationality",nationality.name()); tag.putString("Party",partyName); tag.putString("Ideology",ideology.name()); return tag;
+            tag.putString("Gender",gender.name()); tag.putString("Nationality",nationality.name()); tag.putString("Party",partyName); tag.putString("Ideology",ideology.name()); tag.putString("Portrait",portrait); return tag;
         }
         public static PoliticalCharacter load(CompoundTag tag) {
             Nationality nat; Gender gender;
             try { nat=Nationality.valueOf(tag.getString("Nationality")); } catch (IllegalArgumentException ex) { nat=Nationality.AMERICAN; }
             try { gender=Gender.valueOf(tag.getString("Gender")); } catch (IllegalArgumentException ex) { gender=Gender.MALE; }
-            return new PoliticalCharacter(tag.hasUUID("Id")?tag.getUUID("Id"):UUID.randomUUID(),tag.getString("FirstName"),tag.getString("LastName"),gender,nat,tag.getString("Party"),com.diplomatecraft.politics.Ideology.fromId(tag.getString("Ideology")));
+            return new PoliticalCharacter(tag.hasUUID("Id")?tag.getUUID("Id"):UUID.randomUUID(),tag.getString("FirstName"),tag.getString("LastName"),gender,nat,tag.getString("Party"),com.diplomatecraft.politics.Ideology.fromId(tag.getString("Ideology")),tag.getString("Portrait"));
         }
     }
 

@@ -1,5 +1,6 @@
 package com.diplomatecraft.government;
 
+import com.diplomatecraft.politics.Portraits;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -32,15 +33,21 @@ public final class CabinetSystem {
     public static final class Candidate {
         public final UUID id;
         public final String name;
+        public final String portrait;
         public final Gender gender;
         public final int competence;
         public final int integrity;
         public final int loyalty;
 
         private Candidate(UUID id, String name, Gender gender, int competence, int integrity, int loyalty) {
+            this(id, name, gender, competence, integrity, loyalty, "");
+        }
+
+        private Candidate(UUID id, String name, Gender gender, int competence, int integrity, int loyalty, String portrait) {
             this.id = id;
             this.name = name;
             this.gender = gender;
+            this.portrait = Portraits.restore(portrait, id, gender == Gender.FEMALE);
             this.competence = competence;
             this.integrity = integrity;
             this.loyalty = loyalty;
@@ -51,6 +58,7 @@ public final class CabinetSystem {
             tag.putUUID("Id", id);
             tag.putString("Name", name);
             tag.putString("Gender", gender.name());
+            tag.putString("Portrait", portrait);
             tag.putInt("Competence", competence);
             tag.putInt("Integrity", integrity);
             tag.putInt("Loyalty", loyalty);
@@ -63,14 +71,12 @@ public final class CabinetSystem {
             catch (IllegalArgumentException ex) { gender = Gender.MALE; }
             return new Candidate(tag.hasUUID("Id") ? tag.getUUID("Id") : UUID.randomUUID(),
                     tag.getString("Name"), gender, clamp(tag.getInt("Competence")),
-                    clamp(tag.getInt("Integrity")), clamp(tag.getInt("Loyalty")));
+                    clamp(tag.getInt("Integrity")), clamp(tag.getInt("Loyalty")), tag.getString("Portrait"));
         }
     }
 
-    private static final String[][] NAMES = {
-            {"Александр Иванов", "Дмитрий Смирнов", "Максим Кузнецов", "Илья Новиков", "Артём Соколов", "Михаил Фёдоров", "Анна Петрова", "Мария Волкова", "Елена Морозова", "София Орлова", "Дарья Павлова", "Виктория Лебедева"},
-            {"James Miller", "William Carter", "David Harris", "Robert Clark", "Emily Walker", "Sarah Thompson", "Olivia Baker", "Grace Mitchell"}
-    };
+    private static final String[] MALE_NAMES = {"Александр Иванов", "Дмитрий Смирнов", "Максим Кузнецов", "Илья Новиков", "Артём Соколов", "Михаил Фёдоров", "James Miller", "William Carter", "David Harris", "Robert Clark"};
+    private static final String[] FEMALE_NAMES = {"Анна Петрова", "Мария Волкова", "Елена Морозова", "София Орлова", "Дарья Павлова", "Виктория Лебедева", "Emily Walker", "Sarah Thompson", "Olivia Baker", "Grace Mitchell"};
 
     private final Map<Role, List<Candidate>> candidates = new EnumMap<>(Role.class);
     private final Map<Role, Candidate> cabinet = new EnumMap<>(Role.class);
@@ -95,7 +101,7 @@ public final class CabinetSystem {
         Set<String> used = new HashSet<>();
         while (generated.size() < 3) {
             Gender gender = random.nextBoolean() ? Gender.MALE : Gender.FEMALE;
-            String[] pool = NAMES[random.nextInt(NAMES.length)];
+            String[] pool = gender == Gender.FEMALE ? FEMALE_NAMES : MALE_NAMES;
             String name = pool[random.nextInt(pool.length)];
             if (!used.add(name)) continue;
             generated.add(new Candidate(UUID.randomUUID(), name, gender,

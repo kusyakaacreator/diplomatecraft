@@ -1,0 +1,7 @@
+{
+  "parent": "diplomatecraft:item/assault_rifle",
+  "textures": {
+    "layer0": "diplomatecraft:item/hk416",
+    "particle": "diplomatecraft:item/hk416"
+  }
+}
