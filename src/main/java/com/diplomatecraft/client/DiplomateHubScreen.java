@@ -161,8 +161,10 @@ public class DiplomateHubScreen extends Screen {
             case ALLIANCES -> renderAllianceStatus(g, data, x, y);
             case MINISTERS -> renderMinisters(g, data, x, y + 10);
         }
+        super.render(g, mx, my, pt);
+    }
 
-        private void renderMinisters(GuiGraphics g, DiplomateWorldData data, int x, int y) {
+    private void renderMinisters(GuiGraphics g, DiplomateWorldData data, int x, int y) {
             CabinetSystem cabinet = data.getCabinet();
             CabinetSystem.Role[] roles = CabinetSystem.Role.values();
             CabinetSystem.Role role = roles[Math.floorMod(selectedRoleIndex, roles.length)];
@@ -194,8 +196,6 @@ public class DiplomateHubScreen extends Screen {
             g.blit(texture, 0, 0, 0, 0, 600, 800, 600, 800);
             g.pose().popPose();
         }
-        super.render(g, mx, my, pt);
-    }
 
     private void renderAllianceStatus(GuiGraphics g, DiplomateWorldData data, int x, int y) {
         AlliancePathSystem paths = data.getAlliancePaths();
