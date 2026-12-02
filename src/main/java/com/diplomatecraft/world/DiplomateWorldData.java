@@ -4,6 +4,7 @@ import com.diplomatecraft.election.ElectionSystem;
 import com.diplomatecraft.games.PoliticalGamesSystem;
 import com.diplomatecraft.government.CabinetSystem;
 import com.diplomatecraft.legislation.LegislationSystem;
+import com.diplomatecraft.politics.PartyRelationsSystem;
 import com.diplomatecraft.politics.PoliticsSystem;
 import com.diplomatecraft.war.CivilWarAndRegimeSystem;
 import net.minecraft.nbt.CompoundTag;
@@ -22,6 +23,7 @@ public class DiplomateWorldData extends SavedData {
     private final SettlementAndEconomySystem settlementsAndEconomy = new SettlementAndEconomySystem();
     private final CivilWarAndRegimeSystem warAndRegime = new CivilWarAndRegimeSystem();
     private final CabinetSystem cabinet = new CabinetSystem();
+    private final PartyRelationsSystem partyRelations = new PartyRelationsSystem();
     private final Random random = new Random();
 
     public static DiplomateWorldData get(MinecraftServer server) {
@@ -35,6 +37,7 @@ public class DiplomateWorldData extends SavedData {
     public SettlementAndEconomySystem getSettlementsAndEconomy() { return settlementsAndEconomy; }
     public CivilWarAndRegimeSystem getWarAndRegime() { return warAndRegime; }
     public CabinetSystem getCabinet() { return cabinet; }
+    public PartyRelationsSystem getPartyRelations() { return partyRelations; }
 
     public record CoupOutcome(boolean allowed, boolean succeeded, int newUnrest) {}
     public CoupOutcome attemptCoup(String challengerParty) {
@@ -57,7 +60,7 @@ public class DiplomateWorldData extends SavedData {
         tag.put("Elections", elections.save()); tag.put("Legislation", legislation.save());
         tag.put("Politics", politics.save()); tag.put("PoliticalGames", politicalGames.save());
         tag.put("SettlementsAndEconomy", settlementsAndEconomy.save()); tag.put("WarAndRegime", warAndRegime.save());
-        tag.put("Cabinet", cabinet.save());
+        tag.put("Cabinet", cabinet.save()); tag.put("PartyRelations", partyRelations.save());
         return tag;
     }
     public static DiplomateWorldData load(CompoundTag tag) {
@@ -69,6 +72,7 @@ public class DiplomateWorldData extends SavedData {
         if (tag.contains("SettlementsAndEconomy")) data.settlementsAndEconomy.load(tag.getCompound("SettlementsAndEconomy"));
         if (tag.contains("WarAndRegime")) data.warAndRegime.load(tag.getCompound("WarAndRegime"));
         if (tag.contains("Cabinet")) data.cabinet.load(tag.getCompound("Cabinet"));
+        if (tag.contains("PartyRelations")) data.partyRelations.load(tag.getCompound("PartyRelations"));
         return data;
     }
 }
