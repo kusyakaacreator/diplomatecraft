@@ -27,5 +27,20 @@
   "message.diplomatecraft.election.finished": "Election finished. Winner: %s.",
   "message.diplomatecraft.game.invalid_role": "Choose president or prime minister.",
   "message.diplomatecraft.game.started": "Bot political game started: %s parliament seats, role %s.",
-  "message.diplomatecraft.game.stopped": "Political game stopped."
+  "message.diplomatecraft.game.stopped": "Political game stopped.",
+  "ideology.diplomatecraft.liberalism": "Liberalism",
+  "ideology.diplomatecraft.democracy": "Democracy",
+  "ideology.diplomatecraft.socialism": "Socialism",
+  "ideology.diplomatecraft.conservatism": "Conservatism",
+  "ideology.diplomatecraft.nationalism": "Nationalism",
+  "ideology.diplomatecraft.national_liberalism": "National Liberalism",
+  "ideology.diplomatecraft.communism": "Communism",
+  "ideology.diplomatecraft.social_liberalism": "Social Liberalism",
+  "ideology.diplomatecraft.social_democracy": "Social Democracy",
+  "ideology.diplomatecraft.green_politics": "Green Politics",
+  "ideology.diplomatecraft.christian_democracy": "Christian Democracy",
+  "ideology.diplomatecraft.right_populism": "Right-Wing Populism",
+  "ideology.diplomatecraft.left_populism": "Left-Wing Populism",
+  "ideology.diplomatecraft.centrism": "Centrism",
+  "party.diplomatecraft.logo": "Party emblem: %s"
 }

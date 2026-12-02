@@ -27,5 +27,20 @@
   "message.diplomatecraft.election.finished": "Выборы завершены. Победитель: %s.",
   "message.diplomatecraft.game.invalid_role": "Выберите президента или премьер-министра.",
   "message.diplomatecraft.game.started": "Политическая игра с ботами началась: мест в парламенте — %s, должность — %s.",
-  "message.diplomatecraft.game.stopped": "Политическая игра остановлена."
+  "message.diplomatecraft.game.stopped": "Политическая игра остановлена.",
+  "ideology.diplomatecraft.liberalism": "Либерализм",
+  "ideology.diplomatecraft.democracy": "Демократия",
+  "ideology.diplomatecraft.socialism": "Социализм",
+  "ideology.diplomatecraft.conservatism": "Консерватизм",
+  "ideology.diplomatecraft.nationalism": "Национализм",
+  "ideology.diplomatecraft.national_liberalism": "Национал-либерализм",
+  "ideology.diplomatecraft.communism": "Коммунизм",
+  "ideology.diplomatecraft.social_liberalism": "Социал-либерализм",
+  "ideology.diplomatecraft.social_democracy": "Социал-демократия",
+  "ideology.diplomatecraft.green_politics": "Зелёная политика",
+  "ideology.diplomatecraft.christian_democracy": "Христианская демократия",
+  "ideology.diplomatecraft.right_populism": "Правый популизм",
+  "ideology.diplomatecraft.left_populism": "Левый популизм",
+  "ideology.diplomatecraft.centrism": "Центризм",
+  "party.diplomatecraft.logo": "Эмблема партии: %s"
 }
