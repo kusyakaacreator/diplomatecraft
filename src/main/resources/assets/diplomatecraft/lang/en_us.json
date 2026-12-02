@@ -61,5 +61,11 @@
   "message.diplomatecraft.cabinet.failed": "Action failed: check the role, candidate and political-point balance.",
   "message.diplomatecraft.cabinet.pm_proposed": "Prime Minister candidate submitted to parliament.",
   "message.diplomatecraft.cabinet.vote_registered": "Your vote was registered. The vote resolves when quorum is reached.",
-  "message.diplomatecraft.cabinet.vote_failed": "No active vote, or you have already voted."
+  "message.diplomatecraft.cabinet.vote_failed": "No active vote, or you have already voted.",
+  "event.diplomatecraft.corruption": "[Political News] Corruption allegations have surfaced around Minister %s and the government of %s. Government rating fell by %s%%.",
+  "event.diplomatecraft.law_strike": "[Political News] A strike has begun against a law passed by %s. Government rating fell by %s%%.",
+  "event.diplomatecraft.political_rally": "[Political News] An opposition rally increased pressure on the government of %s. Its rating fell by %s%%.",
+  "event.diplomatecraft.government_crisis": "[Political News] A government crisis involving %s has put the cabinet under pressure. %s's rating fell by %s%%.",
+  "event.diplomatecraft.leader_scandal": "[Political News] A scandal involving leader %s damaged the ruling party %s. Its rating fell by %s%%.",
+  "event.diplomatecraft.minister_misconduct": "[Political News] Minister %s caused public outrage. The government of %s lost %s%% rating."
 }

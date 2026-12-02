@@ -24,6 +24,7 @@ public class DiplomateWorldData extends SavedData {
     private final CivilWarAndRegimeSystem warAndRegime = new CivilWarAndRegimeSystem();
     private final CabinetSystem cabinet = new CabinetSystem();
     private final PartyRelationsSystem partyRelations = new PartyRelationsSystem();
+    private final GovernmentEventsSystem governmentEvents = new GovernmentEventsSystem();
     private final Random random = new Random();
 
     public static DiplomateWorldData get(MinecraftServer server) {
@@ -38,6 +39,7 @@ public class DiplomateWorldData extends SavedData {
     public CivilWarAndRegimeSystem getWarAndRegime() { return warAndRegime; }
     public CabinetSystem getCabinet() { return cabinet; }
     public PartyRelationsSystem getPartyRelations() { return partyRelations; }
+    public GovernmentEventsSystem getGovernmentEvents() { return governmentEvents; }
 
     public record CoupOutcome(boolean allowed, boolean succeeded, int newUnrest) {}
     public CoupOutcome attemptCoup(String challengerParty) {
@@ -61,6 +63,7 @@ public class DiplomateWorldData extends SavedData {
         tag.put("Politics", politics.save()); tag.put("PoliticalGames", politicalGames.save());
         tag.put("SettlementsAndEconomy", settlementsAndEconomy.save()); tag.put("WarAndRegime", warAndRegime.save());
         tag.put("Cabinet", cabinet.save()); tag.put("PartyRelations", partyRelations.save());
+        tag.put("GovernmentEvents", governmentEvents.save());
         return tag;
     }
     public static DiplomateWorldData load(CompoundTag tag) {
@@ -73,6 +76,7 @@ public class DiplomateWorldData extends SavedData {
         if (tag.contains("WarAndRegime")) data.warAndRegime.load(tag.getCompound("WarAndRegime"));
         if (tag.contains("Cabinet")) data.cabinet.load(tag.getCompound("Cabinet"));
         if (tag.contains("PartyRelations")) data.partyRelations.load(tag.getCompound("PartyRelations"));
+        if (tag.contains("GovernmentEvents")) data.governmentEvents.load(tag.getCompound("GovernmentEvents"));
         return data;
     }
 }

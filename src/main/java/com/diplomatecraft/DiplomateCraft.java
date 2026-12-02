@@ -23,16 +23,13 @@ public class DiplomateCraft {
 
     public DiplomateCraft() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-
         ModBlocks.register(modBus);
         ModItems.register(modBus);
         ModMenus.register(modBus);
         ModEntities.register(modBus);
         ModFlagRegistry.register(modBus);
         ModCreativeTabs.register(modBus);
-
         modBus.addListener(this::commonSetup);
-
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerJoin);
     }
@@ -51,6 +48,7 @@ public class DiplomateCraft {
         DiplomateWorldData data = DiplomateWorldData.get(event.getServer());
         data.getSettlementsAndEconomy().tickNews(event.getServer(), data.getPolitics().getPublicUnrest());
         data.getWarAndRegime().decrementDictatorshipTicks(1);
+        data.getGovernmentEvents().tick(event.getServer(), data.getPolitics(), data.getCabinet());
     }
 
     private void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
