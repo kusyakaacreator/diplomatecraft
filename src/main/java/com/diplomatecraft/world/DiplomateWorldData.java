@@ -2,6 +2,7 @@ package com.diplomatecraft.world;
 
 import com.diplomatecraft.election.ElectionSystem;
 import com.diplomatecraft.games.PoliticalGamesSystem;
+import com.diplomatecraft.government.CabinetSystem;
 import com.diplomatecraft.legislation.LegislationSystem;
 import com.diplomatecraft.politics.PoliticsSystem;
 import com.diplomatecraft.war.CivilWarAndRegimeSystem;
@@ -13,91 +14,52 @@ import net.minecraft.world.level.saveddata.SavedData;
 import java.util.Random;
 
 public class DiplomateWorldData extends SavedData {
-
     public static final String DATA_NAME = "diplomatecraft_1_1_0_data";
-
     private final ElectionSystem elections = new ElectionSystem();
     private final LegislationSystem legislation = new LegislationSystem();
     private final PoliticsSystem politics = new PoliticsSystem();
     private final PoliticalGamesSystem politicalGames = new PoliticalGamesSystem();
     private final SettlementAndEconomySystem settlementsAndEconomy = new SettlementAndEconomySystem();
     private final CivilWarAndRegimeSystem warAndRegime = new CivilWarAndRegimeSystem();
+    private final CabinetSystem cabinet = new CabinetSystem();
     private final Random random = new Random();
 
     public static DiplomateWorldData get(MinecraftServer server) {
         ServerLevel overworld = server.overworld();
-        return overworld.getDataStorage().computeIfAbsent(
-                DiplomateWorldData::load,
-                DiplomateWorldData::new,
-                DATA_NAME
-        );
+        return overworld.getDataStorage().computeIfAbsent(DiplomateWorldData::load, DiplomateWorldData::new, DATA_NAME);
     }
-
-    public ElectionSystem getElections() {
-        return elections;
-    }
-
-    public LegislationSystem getLegislation() {
-        return legislation;
-    }
-
-    public PoliticsSystem getPolitics() {
-        return politics;
-    }
-
-    public PoliticalGamesSystem getPoliticalGames() {
-        return politicalGames;
-    }
-
-    public SettlementAndEconomySystem getSettlementsAndEconomy() {
-        return settlementsAndEconomy;
-    }
-
-    public CivilWarAndRegimeSystem getWarAndRegime() {
-        return warAndRegime;
-    }
+    public ElectionSystem getElections() { return elections; }
+    public LegislationSystem getLegislation() { return legislation; }
+    public PoliticsSystem getPolitics() { return politics; }
+    public PoliticalGamesSystem getPoliticalGames() { return politicalGames; }
+    public SettlementAndEconomySystem getSettlementsAndEconomy() { return settlementsAndEconomy; }
+    public CivilWarAndRegimeSystem getWarAndRegime() { return warAndRegime; }
+    public CabinetSystem getCabinet() { return cabinet; }
 
     public record CoupOutcome(boolean allowed, boolean succeeded, int newUnrest) {}
-
     public CoupOutcome attemptCoup(String challengerParty) {
         int unrest = politics.getPublicUnrest();
-        if (unrest <= 70) {
-            return new CoupOutcome(false, false, unrest);
-        }
-
-        // Базовый шанс + бонус от недовольства выше 70%
+        if (unrest <= 70) return new CoupOutcome(false, false, unrest);
         int successChance = Math.min(85, 35 + (unrest - 70));
         boolean succeeded = random.nextInt(100) < successChance;
-
         if (succeeded) {
             if (challengerParty != null && !challengerParty.isBlank()) {
                 politics.setRulingPartyName(challengerParty);
                 politics.adjustPartyRating(challengerParty, 10);
             }
             politics.adjustPublicUnrest(-35);
-        } else {
-            politics.adjustPublicUnrest(10);
-        }
-
+        } else politics.adjustPublicUnrest(10);
         setDirty();
         return new CoupOutcome(true, succeeded, politics.getPublicUnrest());
     }
-
-    public CompoundTag save() {
-        return save(new CompoundTag());
-    }
-
-    @Override
-    public CompoundTag save(CompoundTag tag) {
-        tag.put("Elections", elections.save());
-        tag.put("Legislation", legislation.save());
-        tag.put("Politics", politics.save());
-        tag.put("PoliticalGames", politicalGames.save());
-        tag.put("SettlementsAndEconomy", settlementsAndEconomy.save());
-        tag.put("WarAndRegime", warAndRegime.save());
+    public CompoundTag save() { return save(new CompoundTag()); }
+    @Override public CompoundTag save(CompoundTag tag) {
+        tag.put("Elections", elections.save()); tag.put("Legislation", legislation.save());
+        tag.put("Politics", politics.save()); tag.put("PoliticalGames", politicalGames.save());
+        tag.put("SettlementsAndEconomy", settlementsAndEconomy.save()); tag.put("WarAndRegime", warAndRegime.save());
+        tag.put("Cabinet", cabinet.save());
         return tag;
     }
-
     public static DiplomateWorldData load(CompoundTag tag) {
         DiplomateWorldData data = new DiplomateWorldData();
         if (tag.contains("Elections")) data.elections.load(tag.getCompound("Elections"));
@@ -106,6 +68,7 @@ public class DiplomateWorldData extends SavedData {
         if (tag.contains("PoliticalGames")) data.politicalGames.load(tag.getCompound("PoliticalGames"));
         if (tag.contains("SettlementsAndEconomy")) data.settlementsAndEconomy.load(tag.getCompound("SettlementsAndEconomy"));
         if (tag.contains("WarAndRegime")) data.warAndRegime.load(tag.getCompound("WarAndRegime"));
+        if (tag.contains("Cabinet")) data.cabinet.load(tag.getCompound("Cabinet"));
         return data;
     }
 }
